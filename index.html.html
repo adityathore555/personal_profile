@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Thore — GRC & Data Analytics Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font: 'Montserrat', sans-serif;
+  --bg: #060814;
+  --bg-alt: #0A0E1F;
+  --white: #F5F7FA;
+  --white-soft: rgba(245,247,250,0.68);
+  --white-faint: rgba(245,247,250,0.42);
+  --glass: rgba(255,255,255,0.045);
+  --glass-border: rgba(255,255,255,0.09);
+
+  /* Hero */
+  --hero-1:#2563EB; --hero-2:#4F46E5; --hero-3:#38BDF8;
+  /* About */
+  --about-1:#334155; --about-2:#64748B;
+  /* GRC */
+  --grc-1:#10B981; --grc-2:#15803D; --grc-3:#6EE7B7;
+  /* Data Analytics */
+  --da-1:#7C3AED; --da-2:#8B5CF6; --da-3:#C4B5FD;
+  /* Programming */
+  --prog-1:#F97316; --prog-2:#F59E0B;
+  /* Tools */
+  --tools-1:#0EA5E9; --tools-2:#7DD3FC;
+  /* Certifications */
+  --cert-1:#EAB308; --cert-2:#FACC15;
+  /* Projects */
+  --proj-1:#4338CA; --proj-2:#60A5FA;
+  /* Education */
+  --edu-1:#0F766E; --edu-2:#2DD4BF;
+  /* Experience */
+  --exp-1:#DC2626; --exp-2:#FB7185;
+  /* Achievements */
+  --ach-1:#EA580C; --ach-2:#FBBF24;
+  /* Contact */
+  --contact-1:#06B6D4; --contact-2:#3B82F6;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font);
+  font-weight:400;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ---------- Utility ---------- */
+.wrap{ max-width:1080px; margin:0 auto; padding:0 32px; }
+.section{ position:relative; padding:130px 0; overflow:hidden; }
+.section-glow{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  opacity:0.55; filter:blur(90px);
+}
+.eyebrow{
+  font-family:var(--font); font-weight:600; font-size:12.5px;
+  letter-spacing:0.22em; text-transform:uppercase;
+  display:inline-flex; align-items:center; gap:8px;
+  margin-bottom:18px;
+}
+.eyebrow .dot{ width:7px; height:7px; border-radius:50%; }
+h2.section-title{
+  font-family:var(--font); font-weight:700; font-size:clamp(28px,4vw,42px);
+  letter-spacing:-0.01em; margin-bottom:16px; color:var(--white);
+}
+.section-lede{
+  font-weight:400; font-size:16px; color:var(--white-soft);
+  max-width:620px; margin-bottom:56px;
+}
+.icon{
+  width:44px; height:44px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:18px; flex-shrink:0;
+}
+.icon svg{ width:22px; height:22px; }
+
+/* ---------- Glass card base ---------- */
+.card{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:18px;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  padding:28px;
+  transition:transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+  position:relative;
+}
+.card:hover{ transform:translateY(-6px); }
+
+/* ---------- Nav ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  background:rgba(6,8,20,0.55);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding:18px 32px; }
+nav .brand{ font-weight:800; font-size:16px; letter-spacing:0.02em; }
+nav .links{ display:flex; gap:28px; list-style:none; }
+nav .links a{
+  color:var(--white-soft); text-decoration:none; font-weight:500; font-size:13.5px;
+  transition:color 200ms ease;
+}
+nav .links a:hover{ color:var(--white); }
+nav .links{ overflow-x:auto; scrollbar-width:none; }
+nav .links::-webkit-scrollbar{ display:none; }
+
+/* ---------- Hero ---------- */
+#hero{
+  min-height:100vh; display:flex; align-items:center; padding-top:120px;
+}
+#hero .section-glow{
+  background:
+    radial-gradient(circle at 25% 20%, var(--hero-1), transparent 55%),
+    radial-gradient(circle at 75% 60%, var(--hero-2), transparent 55%),
+    radial-gradient(circle at 50% 90%, var(--hero-3), transparent 45%);
+}
+#hero .content{ position:relative; z-index:1; }
+#hero .badge{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:12.5px; font-weight:500; letter-spacing:0.05em;
+  padding:8px 16px; border-radius:999px;
+  background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.35);
+  color:var(--hero-3); margin-bottom:28px;
+}
+#hero .badge .pulse{
+  width:7px; height:7px; border-radius:50%; background:var(--hero-3);
+  box-shadow:0 0 0 0 rgba(56,189,248,0.6);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{ box-shadow:0 0 0 0 rgba(56,189,248,0.55); }
+  70%{ box-shadow:0 0 0 10px rgba(56,189,248,0); }
+  100%{ box-shadow:0 0 0 0 rgba(56,189,248,0); }
+}
+#hero h1{
+  font-family:var(--font); font-weight:800;
+  font-size:clamp(46px,8vw,84px); line-height:1.02; letter-spacing:-0.02em;
+  background:linear-gradient(120deg, #fff 30%, var(--hero-3) 90%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+#hero .role{
+  margin-top:22px; font-weight:600; font-size:19px;
+  color:var(--white-soft);
+}
+#hero .role span{ color:var(--hero-3); }
+#hero p.lede{
+  margin-top:24px; max-width:600px; font-size:16px; color:var(--white-soft);
+}
+#hero .cta-row{ margin-top:40px; display:flex; gap:16px; flex-wrap:wrap; }
+.btn{
+  font-family:var(--font); font-weight:600; font-size:14px;
+  padding:14px 28px; border-radius:12px; text-decoration:none;
+  display:inline-flex; align-items:center; gap:8px;
+  transition:transform 300ms ease, box-shadow 300ms ease;
+  position:relative; overflow:hidden; cursor:pointer; border:none;
+}
+.btn:active{ transform:scale(0.97); }
+.btn:hover{ transform:scale(1.03); }
+.btn-primary{
+  background:linear-gradient(120deg, var(--hero-1), var(--hero-2));
+  color:#fff; box-shadow:0 10px 30px -8px rgba(37,99,235,0.6);
+}
+.btn-primary:hover{ box-shadow:0 14px 38px -6px rgba(56,189,248,0.55); }
+.btn-ghost{
+  background:rgba(255,255,255,0.04); color:var(--white);
+  border:1px solid rgba(255,255,255,0.16);
+}
+.btn-ghost:hover{ background:rgba(255,255,255,0.08); }
+
+/* ---------- About ---------- */
+#about{ background:var(--bg-alt); }
+#about .section-glow{ background:radial-gradient(circle at 15% 40%, var(--about-2), transparent 55%); }
+#about .eyebrow, #about .icon svg{ color:var(--about-2); }
+#about .eyebrow .dot{ background:var(--about-2); }
+#about .icon{ background:rgba(100,116,139,0.12); border:1px solid rgba(100,116,139,0.3); color:var(--about-2); }
+.about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:start; position:relative; z-index:1; }
+.about-grid p{ color:var(--white-soft); font-size:16px; margin-bottom:16px; max-width:560px; }
+.stat-card{ text-align:center; }
+.stat-card .num{ font-size:32px; font-weight:800; color:var(--about-2); }
+.stat-card .lbl{ font-size:12.5px; color:var(--white-faint); font-weight:500; margin-top:4px; }
+.stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+/* ---------- GRC ---------- */
+#grc .section-glow{ background:radial-gradient(circle at 80% 30%, var(--grc-1), transparent 55%), radial-gradient(circle at 20% 80%, var(--grc-2), transparent 50%); }
+#grc .eyebrow{ color:var(--grc-3); } #grc .eyebrow .dot{ background:var(--grc-1); }
+#grc .icon{ background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); color:var(--grc-1); }
+.grc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; position:relative; z-index:1; }
+.grc-grid .card:hover{ box-shadow:0 20px 45px -18px rgba(16,185,129,0.35); border-color:rgba(110,231,183,0.4); }
+.grc-grid h3{ font-weight:600; font-size:17px; margin-bottom:8px; }
+.grc-grid p{ font-size:14px; color:var(--white-soft); }
+
+/* ---------- Skill bars (Data Analytics, Programming, Tools) ---------- */
+.skill-card h3{ font-weight:600; font-size:16px; margin-bottom:6px; }
+.skill-card .meta-line{ display:flex; justify-content:space-between; font-size:12px; color:var(--white-faint); font-weight:500; margin-bottom:10px; }
+.bar-track{ height:7px; border-radius:999px; background:rgba(255,255,255,0.08); overflow:hidden; }
+.bar-fill{ height:100%; border-radius:999px; width:0; transition:width 1.1s cubic-bezier(.16,1,.3,1); }
+
+#analytics .section-glow{ background:radial-gradient(circle at 20% 30%, var(--da-1), transparent 55%), radial-gradient(circle at 85% 70%, var(--da-2), transparent 50%); }
+#analytics .eyebrow{ color:var(--da-3); } #analytics .eyebrow .dot{ background:var(--da-1); }
+#analytics .icon{ background:rgba(124,58,237,0.14); border:1px solid rgba(124,58,237,0.35); color:var(--da-3); }
+#analytics .card:hover{ box-shadow:0 20px 45px -18px rgba(124,58,237,0.4); border-color:rgba(196,181,253,0.4); }
+#analytics .bar-fill{ background:linear-gradient(90deg, var(--da-1), var(--da-3)); }
+
+#programming{ background:var(--bg-alt); }
+#programming .section-glow{ background:radial-gradient(circle at 75% 25%, var(--prog-1), transparent 55%); }
+#programming .eyebrow{ color:var(--prog-2); } #programming .eyebrow .dot{ background:var(--prog-1); }
+#programming .icon{ background:rgba(249,115,22,0.14); border:1px solid rgba(249,115,22,0.35); color:var(--prog-2); }
+#programming .card:hover{ box-shadow:0 20px 45px -18px rgba(249,115,22,0.4); border-color:rgba(245,158,11,0.4); }
+#programming .bar-fill{ background:linear-gradient(90deg, var(--prog-1), var(--prog-2)); }
+
+#tools .section-glow{ background:radial-gradient(circle at 25% 70%, var(--tools-1), transparent 55%); }
+#tools .eyebrow{ color:var(--tools-2); } #tools .eyebrow .dot{ background:var(--tools-1); }
+#tools .icon{ background:rgba(14,165,233,0.14); border:1px solid rgba(14,165,233,0.35); color:var(--tools-2); }
+#tools .card:hover{ box-shadow:0 20px 45px -18px rgba(14,165,233,0.4); border-color:rgba(125,211,252,0.4); }
+#tools .bar-fill{ background:linear-gradient(90deg, var(--tools-1), var(--tools-2)); }
+
+.skills-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; position:relative; z-index:1; }
+
+/* ---------- Certifications (flip cards) ---------- */
+#certs{ background:var(--bg-alt); }
+#certs .section-glow{ background:radial-gradient(circle at 70% 40%, var(--cert-1), transparent 55%); }
+#certs .eyebrow{ color:var(--cert-2); } #certs .eyebrow .dot{ background:var(--cert-1); }
+.flip-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; position:relative; z-index:1; }
+.flip-card{ perspective:1200px; height:170px; }
+.flip-inner{
+  position:relative; width:100%; height:100%; transition:transform 0.7s cubic-bezier(.2,.9,.3,1);
+  transform-style:preserve-3d;
+}
+.flip-card:hover .flip-inner{ transform:rotateY(180deg); }
+.flip-front, .flip-back{
+  position:absolute; inset:0; backface-visibility:hidden;
+  border-radius:18px; padding:26px; display:flex; flex-direction:column; justify-content:center;
+  border:1px solid var(--glass-border); background:var(--glass); backdrop-filter:blur(18px);
+}
+.flip-front{ border-color:rgba(250,204,21,0.3); }
+.flip-back{ transform:rotateY(180deg); background:rgba(234,179,8,0.08); border-color:rgba(250,204,21,0.4); }
+.flip-front h3{ font-weight:600; font-size:16px; color:var(--cert-2); }
+.flip-front .status{ font-size:12px; color:var(--white-faint); margin-top:8px; font-weight:500; }
+.flip-back p{ font-size:13.5px; color:var(--white-soft); }
+
+/* ---------- Projects ---------- */
+#projects .section-glow{ background:radial-gradient(circle at 30% 30%, var(--proj-1), transparent 55%), radial-gradient(circle at 80% 70%, var(--proj-2), transparent 50%); }
+#projects .eyebrow{ color:var(--proj-2); } #projects .eyebrow .dot{ background:var(--proj-1); }
+#projects .icon{ background:rgba(67,56,202,0.16); border:1px solid rgba(67,56,202,0.4); color:var(--proj-2); }
+.project-card{ position:relative; z-index:1; }
+.project-card:hover{ box-shadow:0 22px 50px -18px rgba(96,165,250,0.4); border-color:rgba(96,165,250,0.4); }
+.project-card .tag{
+  display:inline-block; font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+  padding:4px 10px; border-radius:999px; background:rgba(96,165,250,0.15); color:var(--proj-2); margin-bottom:14px;
+}
+.project-card h3{ font-weight:600; font-size:19px; margin-bottom:10px; }
+.project-card p{ color:var(--white-soft); font-size:14.5px; max-width:560px; }
+
+/* ---------- Education ---------- */
+#education{ background:var(--bg-alt); }
+#education .section-glow{ background:radial-gradient(circle at 75% 50%, var(--edu-1), transparent 55%); }
+#education .eyebrow{ color:var(--edu-2); } #education .eyebrow .dot{ background:var(--edu-1); }
+.timeline{ position:relative; padding-left:32px; z-index:1; }
+.timeline::before{
+  content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+  background:linear-gradient(var(--edu-1), transparent);
+}
+.timeline-item{ position:relative; padding-bottom:8px; }
+.timeline-item::before{
+  content:''; position:absolute; left:-32px; top:4px; width:14px; height:14px; border-radius:50%;
+  background:var(--edu-2); box-shadow:0 0 0 4px rgba(45,212,191,0.18);
+}
+.timeline-item h3{ font-weight:600; font-size:18px; }
+.timeline-item .meta{ font-size:13px; color:var(--edu-2); font-weight:500; margin-top:4px; }
+.timeline-item p{ color:var(--white-soft); font-size:14.5px; margin-top:8px; max-width:520px; }
+
+/* ---------- Experience ---------- */
+#experience .section-glow{ background:radial-gradient(circle at 25% 40%, var(--exp-1), transparent 55%); }
+#experience .eyebrow{ color:var(--exp-2); } #experience .eyebrow .dot{ background:var(--exp-1); }
+#experience .card{ position:relative; z-index:1; border-color:rgba(251,113,133,0.25); }
+#experience .card:hover{ box-shadow:0 20px 45px -18px rgba(220,38,38,0.35); }
+#experience .status-tag{
+  display:inline-block; font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+  padding:4px 10px; border-radius:999px; background:rgba(251,113,133,0.15); color:var(--exp-2); margin-bottom:14px;
+}
+
+/* ---------- Achievements ---------- */
+#achievements{ background:var(--bg-alt); }
+#achievements .section-glow{ background:radial-gradient(circle at 70% 60%, var(--ach-1), transparent 55%); }
+#achievements .eyebrow{ color:var(--ach-2); } #achievements .eyebrow .dot{ background:var(--ach-1); }
+#achievements .card{ position:relative; z-index:1; border-color:rgba(251,191,36,0.25); }
+#achievements .card:hover{ box-shadow:0 20px 45px -18px rgba(234,88,12,0.35); }
+
+/* ---------- Contact ---------- */
+#contact .section-glow{ background:radial-gradient(circle at 50% 30%, var(--contact-1), transparent 55%), radial-gradient(circle at 20% 80%, var(--contact-2), transparent 50%); }
+#contact .eyebrow{ color:var(--contact-2); } #contact .eyebrow .dot{ background:var(--contact-1); }
+.contact-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; position:relative; z-index:1; }
+.contact-card{ text-align:left; }
+.contact-card .k{ font-size:11.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--contact-2); margin-bottom:8px; display:block; }
+.contact-card .v{ font-size:14.5px; font-weight:500; color:var(--white); word-break:break-word; }
+.contact-card:hover{ box-shadow:0 18px 40px -16px rgba(59,130,246,0.4); border-color:rgba(59,130,246,0.4); }
+
+/* ---------- Footer ---------- */
+footer{
+  background:#0F172A; padding:44px 0; text-align:center;
+}
+footer p{ color:#fff; font-size:13px; font-weight:500; opacity:0.75; }
+footer .brand{ font-weight:800; font-size:15px; color:var(--hero-1); margin-bottom:8px; }
+
+/* ---------- Reveal animations ---------- */
+.reveal{ opacity:0; will-change:transform, opacity; }
+.reveal.in{ opacity:1; }
+.fadezoom{ transform:scale(0.92); transition:opacity 0.9s ease, transform 0.9s cubic-bezier(.16,1,.3,1); }
+.fadezoom.in{ transform:scale(1); }
+.slideleft{ transform:translateX(-40px); transition:opacity 0.8s ease, transform 0.8s cubic-bezier(.16,1,.3,1); }
+.slideleft.in{ transform:translateX(0); }
+.fadeup{ transform:translateY(28px); transition:opacity 0.8s ease, transform 0.8s cubic-bezier(.16,1,.3,1); }
+.fadeup.in{ transform:translateY(0); }
+.scalefloat{ transform:translateY(24px) scale(0.96); transition:opacity 0.9s ease, transform 0.9s cubic-bezier(.16,1,.3,1); }
+.scalefloat.in{ transform:translateY(0) scale(1); }
+.stagger-child{ opacity:0; transform:translateY(22px); transition:opacity 0.6s ease, transform 0.6s cubic-bezier(.16,1,.3,1); }
+.stagger-child.in{ opacity:1; transform:translateY(0); }
+
+@media (max-width:860px){
+  .about-grid{ grid-template-columns:1fr; }
+  .grc-grid, .skills-grid{ grid-template-columns:1fr 1fr; }
+  .flip-grid{ grid-template-columns:1fr; }
+  .contact-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:560px){
+  .grc-grid, .skills-grid, .contact-grid{ grid-template-columns:1fr; }
+  nav .links{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">AT<span style="color:var(--hero-3)">.</span></div>
+    <ul class="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#grc">GRC</a></li>
+      <li><a href="#analytics">Analytics</a></li>
+      <li><a href="#programming">Programming</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#certs">Certifications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="section">
+  <div class="section-glow"></div>
+  <div class="wrap content reveal fadezoom">
+    <div class="badge"><span class="pulse"></span> Open to GRC Analyst opportunities</div>
+    <h1>Aditya Thore</h1>
+    <div class="role">Aspiring <span>GRC Analyst</span> · Data Analytics Foundation</div>
+    <p class="lede">
+      B.Tech student building a career at the intersection of governance, risk,
+      compliance, and data — turning raw information into the clarity that
+      audits, controls, and business decisions actually run on.
+    </p>
+    <div class="cta-row">
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <a href="#analytics" class="btn btn-ghost">View skills</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="section-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal fadeup"><span class="dot"></span> About Me</div>
+    <div class="about-grid">
+      <div class="reveal slideleft">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div>
+        <h2 class="section-title">A data-first mind, drawn to governance and risk</h2>
+        <p>
+          Aditya is a Computer Engineering B.Tech student based in Pune, working
+          toward a career as a GRC Analyst. His approach is grounded in data —
+          collecting it, cleaning it, and turning it into visualizations and
+          reports that make risk and compliance status easy to act on.
+        </p>
+        <p>
+          Currently a fresher, actively building skills across data analytics,
+          risk frameworks, and the tools GRC and analytics teams rely on day to day.
+        </p>
+      </div>
+      <div class="stat-grid reveal fadeup">
+        <div class="card stat-card"><div class="num">B.Tech</div><div class="lbl">Computer Engineering</div></div>
+        <div class="card stat-card"><div class="num">Pune</div><div class="lbl">Maharashtra, India</div></div>
+        <div class="card stat-card"><div class="num">GRC</div><div class="lbl">Career Objective</div></div>
+        <div class="card stat-card"><div class="num">Fresher</div><div class="lbl">Current Status</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GRC -->
+<section id="grc" class="section">
+  <div class="section-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal fadeup"><span class="dot"></span> Governance, Risk & Compliance</div>
+    <h2 class="section-title reveal fadeup">Building a foundation in GRC</h2>
+    <p class="section-lede reveal fadeup">
+      Seeking an entry-level opportunity as a GRC Analyst, with the goal of
+      supporting an organization's governance, risk, and compliance function
+      through a rigorous, data-driven approach.
+    </p>
+    <div class="grc-grid">
+      <div class="card reveal stagger-child">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg></div>
+        <h3>Control Mapping</h3>
+        <p>Interested in mapping organizational controls against recognized frameworks and standards.</p>
+      </div>
+      <div class="card reveal stagger-child">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+        <h3>Risk Registers</h3>
+        <p>Focused on tracking and monitoring risk registers to keep exposure visible and current.</p>
+      </div>
+      <div class="card reveal stagger-child">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg></div>
+        <h3>Audit Readiness</h3>
+        <p>Assisting with audit preparation and translating compliance data into clear stakeholder reporting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA ANALYTICS -->
+<section id="analytics" class="section">
+  <div class="section-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal fadeup"><span class="dot"></span> Data Analytics</div>
+    <h2 class="section-title reveal fadeup">Turning data into decisions</h2>
+    <p class="section-lede reveal fadeup">Core analytical skills for making risk and business data visible and actionable.</p>
+    <div class="skills-grid">
+      <div class="card skill-card reveal stagger-child" data-level="90">
+        <h3>Data Cleaning & Preprocessing</h3>
+        <div class="meta-line"><span>Proficient</span><span class="pct">90%</span></div>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+      </div>
+      <div class="card skill-card reveal stagger-child" data-level="88">
+        <h3>Data Visualization & Storytelling</h3>
+        <div class="meta-line"><span>Proficient</span><span class="pct">88%</span></div>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+      </div>
+      <div class="card skill-card reveal stagger-child" data-level="60">
+        <h3>Statistics for Data Analysis</h3>
+        <div class="meta-line"><span>Developing</span><span class="pct">60%</span></div>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMING -->
+<section id="programming" class="section">
+  <div class="section-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal fadeup"><span class="dot"></span> Programming Skills</div>
+    <h2 class="section-title reveal fadeup">Languages behind the analysis</h2>
+    <p class="section-lede reveal fadeup">The query and scripting languages used to work with data directly.</p>
+    <div class="skills-grid" style="grid-template-columns:repeat(2,1fr); max-width:700px;">
+      <div class="card skill-card reveal stagger-child">
+        <h3>SQL</h3>
+        <div class="meta-line"><span>Joins, Aggregations, Subqueries</span><span class="pct">85%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-level="85"></div></div>
+      </div>
+      <div class="card skill-card reveal stagger-child">
+        <h3>Python</h3>
+        <div class="meta-line"><span>Pandas, NumPy</span><span class="pct">58%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-level="58"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="section">
+  <div class="section-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal fadeup"><span class="dot"></span> Tools & Technologies</div>
+    <h2 class="section-title reveal fadeup">The everyday toolkit</h2>
+    <p class="section-lede reveal fadeup">Software used for reporting, dashboards, and day-to-day analysis.</p>
+    <div class="skills-grid">
+      <div class="card skill-card reveal stagger-child">
+        <h3>Excel (Advanced)</h3>
+        <div class="meta-line"><span>PivotTables, XLOOKUP, Power Query</span><span class="pct">92%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-level="92"></div></div>
+      </div>
+      <div class="card skill-card reveal stagger-child">
+        <h3>Power BI</h3>
+        <div class="meta-line"><span>Developing</span><span class="pct">55%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-level="55"></div></div>
+      </div>
+      <div class="card skill-card reveal stagger-child">
+        <h3>Tableau</h3>
+        <div class="meta-line"><span>Developing</span><span class="pct">50%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-level="50"></div></div>
+      </div>
+      <div class="card skill-card reveal stagger-child">
+        <h3>Google Sheets & Looker Studio</h3>
+        <div class="meta-line"><span>Proficient</span><span class="pct">85%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-level="85"></div></div>
+      </div>
+      <div class="card skill-card reveal stagger-child">
+        <h3>MS Office Suite</h3>
+        <div class="meta-line"><span>Proficient</span><span class="pct">90%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-level="90"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs" class="section">
+  <div class="section-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal fadeup"><span class="dot"></span> Certifications</div>
+    <h2 class="section-title reveal fadeup">In progress</h2>
+    <p class="section-lede reveal fadeup">No certifications completed yet — hover a card for status. This section is set up to grow as certifications are earned.</p>
+    <div class="flip-grid">
+      <div class="flip-card reveal scalefloat">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <h3>GRC-focused certification</h3>
+            <div class="status">Status: Not yet started</div>
+          </div>
+          <div class="flip-back"><p>Planned as a next step to formalize knowledge of governance, risk, and compliance frameworks.</p></div>
+        </div>
+      </div>
+      <div class="flip-card reveal scalefloat">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <h3>Data Analytics certification</h3>
+            <div class="status">Status: Not yet started</div>
+          </div>
+          <div class="flip-back"><p>Planned to strengthen and validate practical data analytics skills.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="section-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal fadeup"><span class="dot"></span> Projects</div>
+    <h2 class="section-title reveal fadeup">No open cases yet</h2>
+    <div class="card project-card reveal scalefloat">
+      <span class="tag">Fresher</span>
+      <h3>Portfolio in progress</h3>
+      <p>
+        No formal projects logged yet. This section is set up to grow: as academic,
+        data analytics, or GRC-related project work is completed, each one will be
+        added here as its own entry with scope, tools used, and outcome.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section">
+  <div class="section-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal fadeup"><span class="dot"></span> Education</div>
+    <h2 class="section-title reveal fadeup">Academic background</h2>
+    <div class="timeline">
+      <div class="timeline-item reveal fadeup">
+        <h3>B.Tech, Computer Engineering — Pursuing</h3>
+        <div class="meta">MMCOE, Pune (Marathwada Mitra Mandal's College of Engineering)</div>
+        <p>Building a foundation in engineering while independently developing skills toward GRC and data analytics roles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <div class="section-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal fadeup"><span class="dot"></span> Experience</div>
+    <h2 class="section-title reveal fadeup">Early career</h2>
+    <div class="card reveal fadeup">
+      <span class="status-tag">Fresher</span>
+      <h3 style="font-weight:600; font-size:17px; margin-bottom:8px;">No formal work experience yet</h3>
+      <p style="color:var(--white-soft); font-size:14.5px;">
+        Currently focused on building skills and a portfolio ahead of a first
+        role in GRC or data analytics. This section will be updated as
+        internships or roles are taken on.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="section">
+  <div class="section-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal fadeup"><span class="dot"></span> Achievements</div>
+    <h2 class="section-title reveal fadeup">Recognitions</h2>
+    <div class="card reveal fadeup">
+      <p style="color:var(--white-soft); font-size:14.5px;">
+        No achievements logged yet. This section is ready to hold academic
+        honors, competition results, or other recognitions as they come in.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="section-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal fadeup"><span class="dot"></span> Contact</div>
+    <h2 class="section-title reveal fadeup">Let's connect</h2>
+    <p class="section-lede reveal fadeup">Open to GRC Analyst and data analytics opportunities, internships, and conversations.</p>
+    <div class="contact-grid">
+      <div class="card contact-card reveal stagger-child">
+        <span class="k">Email</span><span class="v">adityathore@proton.me</span>
+      </div>
+      <div class="card contact-card reveal stagger-child">
+        <span class="k">Phone</span><span class="v">+91 91461 39900</span>
+      </div>
+      <div class="card contact-card reveal stagger-child">
+        <span class="k">Location</span><span class="v">Pune, Maharashtra, India</span>
+      </div>
+      <div class="card contact-card reveal stagger-child">
+        <span class="k">LinkedIn</span><span class="v"><a style="color:inherit; text-decoration:none;" href="https://www.linkedin.com/in/aditya-thore-26b343261/" target="_blank" rel="noopener">/in/aditya-thore</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">Aditya Thore</div>
+    <p>GRC Analyst (Aspiring) · Data Analytics · Pune, India — © 2026</p>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      // stagger children
+      if(entry.target.classList.contains('stagger-child')){
+        const siblings = [...entry.target.parentElement.children].filter(c=>c.classList.contains('stagger-child'));
+        const idx = siblings.indexOf(entry.target);
+        entry.target.style.transitionDelay = (idx*110)+'ms';
+      }
+      // animate skill bars within
+      entry.target.querySelectorAll('.bar-fill').forEach(bar=>{
+        const lvl = bar.getAttribute('data-level') || bar.closest('.skill-card')?.getAttribute('data-level') || 0;
+        setTimeout(()=>{ bar.style.width = lvl + '%'; }, 150);
+      });
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold:0.2 });
+revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
